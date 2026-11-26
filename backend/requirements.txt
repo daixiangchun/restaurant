@@ -1,0 +1,17 @@
+fastapi[standard] #Web 框架	自带 Uvicorn、CLI、python-multipart 等，开箱即用
+sqlalchemy[asyncio] #ORM 框架	必须带 asyncio extra，才能使用异步引擎和 Session
+aiomysql #MySQL 异步驱动	SQLAlchemy 异步引擎连接 MySQL 时使用，连接串格式 mysql+aiomysql://...
+cryptography #加密支持	连接 MySQL 时用于密码/SSL 加密处理
+alembic	#数据库迁移	把 SQLAlchemy 模型同步到 MySQL 表结构，改模型后生成迁移脚本
+pydantic-settings #	配置管理	从 .env 读取数据库 URL、JWT 密钥等，带类型校验
+pyjwt #	JWT 签发/校验	员工登录后签发 Token，用于保护叫号等管理接口
+passlib[bcrypt]	#密码哈希	员工密码不能明文存库，登录时校验哈希值
+python-dotenv	#.env 加载	开发时把环境变量从 .env 文件读入，配合 pydantic-settings 使用
+greenlet	#异步桥接	SQLAlchemy 异步引擎的底层依赖，显式安装可避免环境差异
+pytest	#测试框架，可用于写少量接口冒烟测试（不是测开项目，但基础验证有必要）
+pytest-asyncio	#让 pytest 能测试 async 接口
+httpx	#异步 HTTP 客户端，配合 pytest 做 API 测试
+ruff	#代码检查与格式化，保持代码风格一致，AI 生成代码后可以快速 lint
+redis[hiredis]	#缓存	缓存队列状态（大屏高频读取），减少 MySQL 压力
+slowapi	 #限流	防止取号接口被恶意刷量
+python-multipart	#表单/文件上传	如果员工后台需要上传桌台二维码等文件（fastapi[standard] 已包含，通常无需单独装）
