@@ -2,7 +2,7 @@
 name = "backend"
 version = "0.1.0"
 description = "Add your description here"
-readme = "README.md"
+# readme = "README.md"
 authors = [
     { name = "daixiangchun", email = "dai1464014470@outlook.com" }
 ]
@@ -27,9 +27,6 @@ dependencies = [
     "sqlalchemy[asyncio]>=2.1.9",
 ]
 
-[project.scripts]
-backend = "backend:main"
-
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13.0"]
 build-backend = "uv_build"
@@ -41,3 +38,7 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
 ]
+# 添加下面这两行，告诉 uv 你的模块就是根目录下的 app
+[tool.uv.build-backend]
+module-name = "app"
+module-root = ""
