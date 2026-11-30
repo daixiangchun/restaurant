@@ -42,3 +42,8 @@ dev = [
 [tool.uv.build-backend]
 module-name = "app"
 module-root = ""
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+extend-exclude = ["alembic/versions"]  # 迁移文件由 autogenerate 生成，不做风格检查
