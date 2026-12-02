@@ -207,15 +207,3 @@ uv run ruff check app tests alembic
 | add_ticket_counters | 排队号发号器 |
 | add_menu_and_orders | 菜单、订单、订单项 |
 | add_menu_image_url | 菜品图片路径 |
-
-## 部署要点（计划）
-
-- 服务器在国内，需要完成 ICP 备案，并配置 HTTPS 域名。
-
-- Nginx 同域部署：`/` 返回前端构建产物（`npm run build` 的 `dist/`，路由用 history 模式，配置 `try_files $uri /index.html`），`/api/` 反向代理到 uvicorn（只监听 127.0.0.1）。
-
-- uvicorn 需要带 `--proxy-headers`，并且只信任本机 Nginx，否则限流会按 Nginx 的 IP 计算。
-
-- 多 worker 部署时，限流存储需要从内存改为 Redis（`redis` 依赖已安装）。
-
-- 数据库每天备份，至少保留 7 天。
