@@ -1,18 +1,26 @@
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.router import api_router
+from app.core.config import settings
 from app.core.database import get_db
 from app.core.ratelimit import limiter
 
 app = FastAPI(title="排队呼叫API")
 app.state.limiter = limiter
 app.include_router(api_router)
+
+# 菜品图片。挂在 /api 下，开发时 Vite 代理、线上 Nginx 都会转发 /api 路径
+UPLOAD_ROOT = Path(settings.UPLOAD_DIR)
+UPLOAD_ROOT.mkdir(parents=True, exist_ok=True)
+app.mount("/api/uploads", StaticFiles(directory=UPLOAD_ROOT), name="uploads")
 
 
 @app.exception_handler(RateLimitExceeded)

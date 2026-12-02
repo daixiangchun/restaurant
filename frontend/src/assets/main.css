@@ -1,0 +1,142 @@
+/* 移动端优先：顾客在微信内置浏览器中使用 */
+/* 全局设计基调：暖橙主色、浅灰底、白色卡片、12px 圆角、轻阴影 */
+:root {
+  --color-primary: #ff7a45;
+  --color-primary-dark: #fa541c;
+  --color-text: #1f1f1f;
+  --color-muted: #8c8c8c;
+  --color-bg: #f7f8fa;
+  --color-card: #ffffff;
+  --color-border: #f0f0f0;
+  --color-danger: #cf1322;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 页面容器：底部留出安全区（iPhone 底部横条） */
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 8px 0 16px;
+  text-align: center;
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field-label {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: var(--color-muted);
+}
+
+/* 字号不小于 16px，避免 iOS 输入框自动放大 */
+.input,
+.select {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  font-size: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.input:focus,
+.select:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: transparent;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  height: 50px;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 122, 69, 0.3);
+  cursor: pointer;
+}
+
+.btn:active {
+  background: var(--color-primary-dark);
+}
+
+.btn:disabled {
+  background: #ced4da;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  margin-top: 10px;
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.big-number {
+  font-size: 48px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-primary);
+  margin: 8px 0;
+  letter-spacing: 2px;
+}
+
+.status-text {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin: 12px 0;
+}

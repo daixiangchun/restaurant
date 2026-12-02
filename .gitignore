@@ -13,6 +13,9 @@ __pycache__/
 node_modules/
 dist/
 
+# 上传的菜品图片
+backend/uploads/
+
 # IDE / OS
 .idea/
 .DS_Store

@@ -28,3 +28,6 @@ class MenuItem(Base):
 
     # 显示顺序，数字小的排前面
     sort_order: Mapped[int] = mapped_column(Integer, default=0, comment="显示顺序")
+
+    # 菜品图片的访问路径，如 /api/uploads/menu/xxx.jpg；没有图片时为空
+    image_url: Mapped[str | None] = mapped_column(String(255), nullable=True, comment="菜品图片路径")

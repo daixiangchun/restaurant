@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
 from app.models import User
-from app.schemas.table import TableBase, TableUpdate
+from app.schemas.table import TableBase, TableCreate, TableUpdate
 from app.schemas.ticket import PriorityUpdate
 from app.schemas.user import TokenResponse, UserLogin
 from app.services.auth_service import AuthService
@@ -70,6 +70,12 @@ async def skip_ticket(ticket_no: str, _: CurrentStaff, db: DB):
 async def list_tables(_: CurrentStaff, db: DB):
     tables = await TableService.get_all_tables(db)
     return [TableBase.model_validate(t, from_attributes=True) for t in tables]
+
+
+@router.post("/tables", status_code=201, response_model=TableBase)
+async def create_table(body: TableCreate, _: CurrentStaff, db: DB):
+    """新增桌台，默认空闲。桌号不能重复。"""
+    return await TableService.create_table(db, body)
 
 
 @router.patch("/tables/{table_id}/status")

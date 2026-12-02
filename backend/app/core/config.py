@@ -18,4 +18,7 @@ class Settings(BaseSettings):
     RATE_LIMIT_ENABLED: bool = True
     RATE_LIMIT_TICKETS: str = "30/minute"   # 取号
     RATE_LIMIT_ORDERS: str = "60/minute"   # 下单（同一 IP 下多桌共用时需要留足余量）
+    # 菜品图片：上传目录与单张大小上限（字节）
+    UPLOAD_DIR: str = str(BASE_DIR / "uploads")
+    MENU_IMAGE_MAX_BYTES: int = 2 * 1024 * 1024
 settings=Settings()#自动从.env文件中加载配置

@@ -1,7 +1,7 @@
 """菜单接口：顾客端公开查看；员工端增改菜品。"""
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, File, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
@@ -35,6 +35,12 @@ async def list_all_items(_: CurrentStaff, db: DB):
 @admin_router.post("", status_code=201)
 async def create_item(payload: MenuItemCreate, _: CurrentStaff, db: DB):
     return await MenuService.create_item(db, payload)
+
+
+@admin_router.post("/{item_id}/image")
+async def upload_image(item_id: int, _: CurrentStaff, db: DB, file: Annotated[UploadFile, File()]):
+    """上传或替换菜品图片。仅支持 JPG、PNG、WebP，单张不超过 2MB。"""
+    return await MenuService.upload_image(db, item_id, file)
 
 
 @admin_router.patch("/{item_id}")

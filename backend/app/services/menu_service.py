@@ -2,6 +2,7 @@
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.uploads import delete_menu_image, save_menu_image
 from app.models import MenuItem
 from app.repositories import menu_repository
 from app.schemas.menu import MenuItemCreate, MenuItemUpdate
@@ -16,10 +17,28 @@ def _to_dict(item: MenuItem) -> dict:
         "price": str(item.price),
         "is_available": item.is_available,
         "sort_order": item.sort_order,
+        "image_url": item.image_url,
     }
 
 
 class MenuService:
+
+    @staticmethod
+    async def upload_image(db: AsyncSession, item_id: int, file) -> dict:
+        """【员工上传菜品图片】保存新图片，更新菜品的 image_url，并删除旧图片文件。"""
+        item = await menu_repository.get_by_id(db, item_id)
+        if item is None:
+            raise HTTPException(status_code=404, detail="菜品不存在")
+
+        old_url = item.image_url
+        new_url = await save_menu_image(file)
+        await menu_repository.update_by_id(db, item_id, image_url=new_url)
+        await db.commit()
+
+        # 数据库提交成功后再删除旧文件，避免数据库回滚时图片已丢失
+        if old_url != new_url:
+            delete_menu_image(old_url)
+        return _to_dict(await menu_repository.get_by_id(db, item_id))
 
     @staticmethod
     async def list_available(db: AsyncSession) -> list[dict]:

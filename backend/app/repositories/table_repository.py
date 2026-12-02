@@ -24,6 +24,14 @@ async def list_all(db: AsyncSession) -> Sequence[Table]:
     return result.scalars().all()
 
 
+async def get_by_table_no(db: AsyncSession, table_no: str) -> Table | None:
+    return (await db.execute(select(Table).where(Table.table_no == table_no))).scalar_one_or_none()
+
+
+async def add(db: AsyncSession, table: Table) -> None:
+    db.add(table)
+
+
 async def get_occupied_by_ticket(db: AsyncSession, ticket_no: str) -> Table | None:
     """查找当前被该排队号占用的桌台，用于判断顾客是否可以点菜。"""
     return (await db.execute(

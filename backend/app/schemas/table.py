@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -21,6 +23,6 @@ class TableUpdate(BaseModel):
 
 # 3. 后台新增桌台
 class TableCreate(BaseModel):
-    table_no: str = Field(..., description="桌号")
-    table_type: str = Field(..., description="桌型: small, medium, large")
-    capacity: int = Field(default=4, description="容纳人数")
+    table_no: str = Field(..., min_length=1, max_length=10, description="桌号，如 10、S01")
+    table_type: Literal["small", "medium", "large"] = Field(..., description="桌型: small, medium, large")
+    capacity: int = Field(default=4, ge=1, le=50, description="容纳人数")
